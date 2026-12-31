@@ -4,9 +4,9 @@
 
 See what the internet knows about you. Free, open source.
 
-**Version 1.0.0 (2026-12-30)** — published on Ascend Security: use it
+**Version 1.0.1 (2026-12-30)** — published on Ascend Security: use it
 in your browser at <https://ascendsecurity.co/dossier>, or download
-the source zip (`ascend-dossier-1.0.0.zip`) from that page or from
+the source zip (`ascend-dossier-1.0.1.zip`) from that page or from
 <https://github.com/ascendsecurity/dossier>. Our code is MIT-licensed
 (see `LICENSE`); footprint detection rules are adapted from Sherlock,
 also MIT (see `NOTICE`).
@@ -56,7 +56,7 @@ Don't want Ascend's helper involved? Edit `config.js`:
   bindings, no secrets, no storage), and add your origin to the
   `connect-src` list in `index.html`.
 - Or set it to `""`. Those two chapters then report **unknown** and
-  the grade is capped — the tool never guesses to fill the gap.
+  the grade is capped or withheld — the tool never guesses.
 
 ## Accuracy rules
 
@@ -64,9 +64,12 @@ These are the point of the tool, and they are tested:
 
 - A failed, blocked, or malformed check is **unknown**. It is never
   reported as missing, clean, or not found.
-- The score cap is weighted by coverage — the less that could be
-  confirmed, the lower the ceiling. If nothing could be confirmed,
-  or a checked domain does not exist, there is **no grade at all**.
+- Unknowns cap the score by weighted coverage. Peripheral sources
+  (archive, certificate records) weigh little, so their timeout
+  caps a secure domain at 89, not a C. Half-confirmed caps at 74;
+  under half confirmed, or a domain that does not exist, there is
+  **no grade at all**. Deductions and cap reasons are listed under
+  the grade.
 - Bot walls, login walls, soft-404s, and generic error pages are
   "could not confirm", not answers.
 - Same handle does not mean same person. Footprint results say so.
